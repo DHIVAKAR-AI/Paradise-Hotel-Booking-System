@@ -1,4 +1,10 @@
+node_modules/
+frontend/node_modules/
+frontend/dist/
+.env
+.env.local
+.vercel/
+.mysql_data/
 image\
 qr.jpeg
-.mysql_data/
-
+*.log
