@@ -47,7 +47,9 @@ A full-stack luxury hotel reservation and management platform built with **React
 
 1. Push this repository to GitHub.
 2. Create a PostgreSQL database (for example, **Neon** via Vercel Marketplace Storage or **Supabase**).
-3. Import the GitHub repository into **Vercel** (keep root directory as `.`).
+3. Import the GitHub repository into **Vercel**:
+   - Keep **Root Directory** as `.` (empty / repository root — do **not** set it to `frontend`).
+   - Leave **Install Command** and **Build Command** at their defaults (`vercel.json` handles them).
 4. Add the following **Environment Variables** in Vercel Project Settings:
    - `DATABASE_URL` — Your PostgreSQL connection string (e.g. `postgres://user:pass@host/db?sslmode=require`)
    - `JWT_SECRET` — A strong random secret string for signing JWT tokens
@@ -59,9 +61,9 @@ A full-stack luxury hotel reservation and management platform built with **React
    ```bash
    cp .env.example .env
    ```
-2. Install dependencies for both root/backend and frontend:
+2. Install dependencies:
    ```bash
-   npm run install:all
+   npm install
    ```
 3. (Optional) Initialize & seed the PostgreSQL database manually:
    ```bash
