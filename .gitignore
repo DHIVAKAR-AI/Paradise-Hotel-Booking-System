@@ -4,7 +4,4 @@ frontend/dist/
 .env
 .env.local
 .vercel/
-.mysql_data/
-image\
-qr.jpeg
 *.log
