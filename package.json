@@ -1,0 +1,32 @@
+{
+  "name": "paradise-hotel-booking-system",
+  "version": "2.0.0",
+  "description": "Hotel Paradise Reservation System - React, Node.js, and PostgreSQL (Vercel-ready)",
+  "type": "module",
+  "main": "backend/server.js",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "node backend/server.js",
+    "dev:client": "npm --prefix frontend run dev",
+    "install:all": "npm install && npm --prefix frontend install",
+    "build": "npm --prefix frontend install && npm --prefix frontend run build",
+    "vercel-build": "npm --prefix frontend install && npm --prefix frontend run build",
+    "db:init": "node backend/db/init.js",
+    "start": "node backend/server.js",
+    "test": "node --test backend/tests/*.test.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
