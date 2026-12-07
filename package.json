@@ -7,10 +7,10 @@
   "scripts": {
     "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
     "dev:server": "node backend/server.js",
-    "dev:client": "npm --prefix frontend run dev",
-    "install:all": "npm install && npm --prefix frontend install",
-    "build": "npm --prefix frontend install && npm --prefix frontend run build",
-    "vercel-build": "npm --prefix frontend install && npm --prefix frontend run build",
+    "dev:client": "vite",
+    "build": "vite build",
+    "vercel-build": "vite build",
+    "preview": "vite preview",
     "db:init": "node backend/db/init.js",
     "start": "node backend/server.js",
     "test": "node --test backend/tests/*.test.js"
@@ -21,10 +21,15 @@
     "dotenv": "^16.4.7",
     "express": "^4.21.2",
     "jsonwebtoken": "^9.0.2",
-    "pg": "^8.13.1"
+    "pg": "^8.13.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0"
   },
   "devDependencies": {
-    "concurrently": "^9.1.2"
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "vite": "^5.4.11"
   },
   "engines": {
     "node": ">=18.0.0"
