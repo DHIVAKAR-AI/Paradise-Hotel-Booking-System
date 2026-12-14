@@ -11,13 +11,47 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 let poolInstance = null;
 let initPromise = null;
 
-function getConnectionString() {
-  return (
-    process.env.DATABASE_URL ||
-    process.env.POSTGRES_URL ||
-    process.env.POSTGRES_PRISMA_URL ||
-    ''
+export function getConnectionString(env = process.env) {
+  const directKeys = [
+    'DATABASE_URL',
+    'POSTGRES_URL',
+    'POSTGRES_PRISMA_URL',
+    'DATABASE_URL_UNPOOLED',
+    'POSTGRES_URL_NON_POOLING',
+    'POSTGRES_URL_NO_SSL',
+    'NEON_DATABASE_URL',
+    'SUPABASE_DB_URL'
+  ];
+
+  for (const key of directKeys) {
+    if (env[key] && String(env[key]).trim()) {
+      return String(env[key]).trim();
+    }
+  }
+
+  // Support Vercel Marketplace integrations with custom prefixes (e.g. STORAGE_DATABASE_URL)
+  const prefixedKey = Object.keys(env).find(
+    (k) =>
+      (k.endsWith('_DATABASE_URL') || k.endsWith('_POSTGRES_URL') || k.endsWith('_POSTGRES_PRISMA_URL')) &&
+      env[k] &&
+      String(env[k]).trim()
   );
+  if (prefixedKey) {
+    return String(env[prefixedKey]).trim();
+  }
+
+  // Fallback to individual PG* / POSTGRES_* environment variables
+  const host = env.PGHOST || env.POSTGRES_HOST;
+  const user = env.PGUSER || env.POSTGRES_USER;
+  const password = env.PGPASSWORD || env.POSTGRES_PASSWORD || '';
+  const database = env.PGDATABASE || env.POSTGRES_DATABASE;
+  const port = env.PGPORT || env.POSTGRES_PORT || '5432';
+
+  if (host && user && database) {
+    return `postgres://${encodeURIComponent(user)}:${encodeURIComponent(password)}@${host}:${port}/${database}`;
+  }
+
+  return '';
 }
 
 function shouldUseSsl(connectionString) {
@@ -37,7 +71,7 @@ export function getPool() {
     const connectionString = getConnectionString();
     if (!connectionString) {
       throw new Error(
-        'Missing PostgreSQL connection string. Set DATABASE_URL (or POSTGRES_URL) in environment variables.'
+        'Missing PostgreSQL connection string. Connect a PostgreSQL database (Neon/Supabase) in Vercel Storage or set DATABASE_URL / POSTGRES_URL in Environment Variables (or .env locally), then redeploy.'
       );
     }
 
