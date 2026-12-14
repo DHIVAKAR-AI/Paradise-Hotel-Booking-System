@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import http from 'node:http';
 import bcrypt from 'bcryptjs';
 import { calculateNights, calculateBookingTotal, getRoomTypeInfo } from '../utils/pricing.js';
-import { resetPoolForTests } from '../db/pool.js';
+import { getConnectionString, resetPoolForTests } from '../db/pool.js';
 import app from '../app.js';
 import vercelHandler from '../../api/index.js';
 
@@ -289,6 +289,27 @@ test('pricing helpers calculate nights, totals, and AC/Non-AC types', () => {
 
 test('Vercel api/index.js exports Express app function', () => {
   assert.equal(typeof vercelHandler, 'function');
+});
+
+test('getConnectionString resolves standard, prefixed, and component PG env vars', () => {
+  assert.equal(
+    getConnectionString({ DATABASE_URL: 'postgres://u:p@host/db' }),
+    'postgres://u:p@host/db'
+  );
+  assert.equal(
+    getConnectionString({ STORAGE_DATABASE_URL: 'postgres://u:p@neon.tech/db' }),
+    'postgres://u:p@neon.tech/db'
+  );
+  assert.equal(
+    getConnectionString({
+      POSTGRES_HOST: 'db.example.com',
+      POSTGRES_USER: 'admin',
+      POSTGRES_PASSWORD: 'pw',
+      POSTGRES_DATABASE: 'hotel'
+    }),
+    'postgres://admin:pw@db.example.com:5432/hotel'
+  );
+  assert.equal(getConnectionString({}), '');
 });
 
 test('End-to-end API flow with PostgreSQL pool', async () => {
